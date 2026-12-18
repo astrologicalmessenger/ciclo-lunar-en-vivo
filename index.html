@@ -12,7 +12,7 @@
 <meta name="author" content="Astrological Messenger" />
 <meta name="copyright" content="© 2026 Astrological Messenger. Todos los derechos reservados." />
 <title>Ciclo Lunar en Vivo · Efemérides 3D | Astrological Messenger</title>
-<meta name="description" content="Ciclo Lunar en Vivo por Astrological Messenger — Astrología humana y arquetípica. Visualización 3D hiperrealista de la Luna desde la Tierra en tiempo real con fases lunares, clima emocional y tránsito por los 12 signos." />
+<meta name="description" content="Ciclo Lunar en Vivo por Astrological Messenger — Astrología humana y arquetípica. Visualización 3D hiperrealista de la Luna desde la Tierra en tiempo real con fases lunares, clima emocional, detección automática de ubicación y tránsito por los 12 signos." />
 <style>
   :root {
     --bg: #02040c;
@@ -504,6 +504,14 @@
     transition: transform 0.28s ease, box-shadow 0.28s ease;
   }
   .msb-main { display: flex; align-items: center; gap: 8px; }
+  .msb-glyph {
+    font-size: 21px;
+    font-weight: 700;
+    color: #7beeff;
+    text-shadow: 0 0 12px rgba(111, 231, 255, 0.75);
+    line-height: 1;
+    font-variant-emoji: text;
+  }
   .msb-live-time {
     font-family: var(--mono);
     font-size: 11px;
@@ -567,7 +575,8 @@
   <div class="moon-sign-banner" id="moonSignBanner" aria-live="polite">
     <div class="msb-main">
       <span class="msb-prefix" id="msbPrefix">La Luna hoy está en</span>
-      <span class="msb-sign" id="msbSign">♈ Aries</span>
+      <span class="msb-glyph" id="msbGlyph">♈︎</span>
+      <span class="msb-sign" id="msbSign">Aries</span>
     </div>
     <div class="msb-live-time" id="msbLiveTime">--</div>
   </div>
@@ -593,6 +602,7 @@
         <button id="btnAudio" class="btn" aria-label="Reproducir o pausar ruido blanco relajante">▶ Ruido Blanco</button>
         <input id="audioVol" type="range" min="0" max="1" step="0.02" value="0.32" aria-label="Volumen del ruido blanco relajante" />
       </div>
+      <button id="btnDetect" class="btn active" title="Detectar tu ubicación geográfica, zona horaria y hemisferio">📍 Detección</button>
       <button id="btnMode" class="btn active desktop-only" title="Alternar entre Vista Tierra, Rotación 360° y Órbita Eclíptica">🌍 Vista Tierra</button>
       <button id="btnRing" class="btn active desktop-only" title="Mostrar u ocultar el anillo zodiacal 3D">♈ Anillo</button>
       <button id="btnHorizon" class="btn active desktop-only" title="Mostrar u ocultar la atmósfera y horizonte terrestre">🌄 Horizonte</button>
@@ -641,7 +651,7 @@
             <div class="io-sub" id="exitCountdown">--</div>
           </div>
           <div class="io-box" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;">
-            <span class="io-k" style="color:#cfe6ff;">📅 Duración en este signo (🇨🇱 Hora de Chile)</span>
+            <span class="io-k" id="rulingZoneLabel" style="color:#cfe6ff;">📅 Duración en este signo (Hora local)</span>
             <span class="io-dt" id="rulingDuration" style="margin:0;color:var(--cyan);font-weight:700;">--</span>
           </div>
         </div>
@@ -755,7 +765,6 @@
       <div class="sources-card">
         <div class="section-label" style="margin-bottom:6px;">
           <span>Fuentes Astronómicas y Efemérides</span>
-          <span style="color:var(--emerald);">100% Abierto</span>
         </div>
 
         <a class="source-row" href="https://svs.gsfc.nasa.gov/4720" target="_blank" rel="noopener noreferrer">
@@ -807,7 +816,7 @@
 
     <div class="panel-scroll" id="rtab-hourly" style="display:none;">
       <div class="hourly-controls">
-        <span class="section-label" style="margin:0;">Tránsito horario (CL)</span>
+        <span class="section-label" id="hourlyZoneLabel" style="margin:0;">Tránsito horario (Hora local)</span>
         <div class="seg-btns">
           <button class="btn active" data-hrange="24">24h</button>
           <button class="btn" data-hrange="72">72h</button>
@@ -896,73 +905,73 @@
   // =========================================================================
   const SIGNS = [
     {
-      idx: 0, sym: '♈', name: 'Aries', el: 'Fuego', mod: 'Cardinal', ruler: 'Marte', dignity: '', color: '#78d2ff',
+      idx: 0, sym: '♈︎', name: 'Aries', el: 'Fuego', mod: 'Cardinal', ruler: 'Marte', dignity: '', color: '#78d2ff',
       essence: 'Impulso emocional directo, iniciativa y valentía para abrir ciclos nuevos con autenticidad.',
       do: ['Iniciar proyectos postergados con decisión', 'Canalizar energía en movimiento físico o deporte', 'Expresar tus deseos con honestidad directa'],
       avoid: ['Responder desde la impulsividad o la impaciencia', 'Forzar ritmos o decisiones ajenas', 'Abandonar una meta antes de consolidar su primer paso']
     },
     {
-      idx: 1, sym: '♉', name: 'Tauro', el: 'Tierra', mod: 'Fijo', ruler: 'Venus', dignity: 'Exaltación', color: '#8cc4ff',
+      idx: 1, sym: '♉︎', name: 'Tauro', el: 'Tierra', mod: 'Fijo', ruler: 'Venus', dignity: 'Exaltación', color: '#8cc4ff',
       essence: 'Calma sensorial, estabilidad afectiva y disfrute sereno de lo tangible y cotidiano.',
       do: ['Disfrutar pausas sensoriales y buena alimentación', 'Ordenar finanzas, presupuestos y recursos', 'Avanzar con constancia en tareas que piden paciencia'],
       avoid: ['Aferrarte a rutinas por miedo al cambio', 'Caer en la terquedad ante puntos de vista distintos', 'Postergar decisiones importantes por comodidad']
     },
     {
-      idx: 2, sym: '♊', name: 'Géminis', el: 'Aire', mod: 'Mutable', ruler: 'Mercurio', dignity: '', color: '#6fe7ff',
+      idx: 2, sym: '♊︎', name: 'Géminis', el: 'Aire', mod: 'Mutable', ruler: 'Mercurio', dignity: '', color: '#6fe7ff',
       essence: 'Curiosidad mental, diálogo ágil y necesidad de compartir ideas y aprender en movimiento.',
       do: ['Conversar, escribir, estudiar y conectar ideas', 'Resolver trámites, mensajes y pendientes ágiles', 'Mantener una mirada abierta, flexible y curiosa'],
       avoid: ['Dispersarte en demasiadas tareas simultáneas', 'Hablar con prisa sin verificar la información', 'Saturarte de pantallas sin pausas de silencio']
     },
     {
-      idx: 3, sym: '♋', name: 'Cáncer', el: 'Agua', mod: 'Cardinal', ruler: 'Luna', dignity: 'Domicilio', color: '#9abaff',
+      idx: 3, sym: '♋︎', name: 'Cáncer', el: 'Agua', mod: 'Cardinal', ruler: 'Luna', dignity: 'Domicilio', color: '#9abaff',
       essence: 'Sensibilidad nutricia, intuición profunda y conexión protectora con el hogar y tus raíces.',
       do: ['Nutrir vínculos cercanos y cuidar tu espacio familiar', 'Escuchar tu intuición y validar tus emociones', 'Priorizar descanso reparador y autocuidado'],
       avoid: ['Tomar comentarios neutros de forma personal', 'Quedarte anclado en nostalgias del pasado', 'Asumir cargas emocionales que no te corresponden']
     },
     {
-      idx: 4, sym: '♌', name: 'Leo', el: 'Fuego', mod: 'Fijo', ruler: 'Sol', dignity: '', color: '#b4a8ff',
+      idx: 4, sym: '♌︎', name: 'Leo', el: 'Fuego', mod: 'Fijo', ruler: 'Sol', dignity: '', color: '#b4a8ff',
       essence: 'Calidez expresiva, creatividad radiante y generosidad desde el corazón.',
       do: ['Crear, liderar con calidez y mostrar tus talentos', 'Celebrar logros propios y ajenos con generosidad', 'Dedicar espacio al juego, el arte y la alegría'],
       avoid: ['Buscar validación externa constante', 'Reaccionar desde el orgullo en un desacuerdo', 'Dramatizar situaciones que admiten diálogo sereno']
     },
     {
-      idx: 5, sym: '♍', name: 'Virgo', el: 'Tierra', mod: 'Mutable', ruler: 'Mercurio', dignity: '', color: '#8ad8ff',
+      idx: 5, sym: '♍︎', name: 'Virgo', el: 'Tierra', mod: 'Mutable', ruler: 'Mercurio', dignity: '', color: '#8ad8ff',
       essence: 'Claridad práctica, cuidado consciente del cuerpo, orden amable y servicio útil.',
       do: ['Organizar espacios, agendas y procesos clave', 'Cuidar hábitos de salud, descanso y nutrición', 'Perfeccionar detalles importantes con serenidad'],
       avoid: ['Caer en la autocrítica o el perfeccionismo rígido', 'Enfocarte solo en fallas pequeñas y olvidar el conjunto', 'Preocuparte por escenarios fuera de tu control']
     },
     {
-      idx: 6, sym: '♎', name: 'Libra', el: 'Aire', mod: 'Cardinal', ruler: 'Venus', dignity: '', color: '#a3d2ff',
+      idx: 6, sym: '♎︎', name: 'Libra', el: 'Aire', mod: 'Cardinal', ruler: 'Venus', dignity: '', color: '#a3d2ff',
       essence: 'Búsqueda de armonía, belleza compartida, diplomacia afectiva y reciprocidad.',
       do: ['Buscar acuerdos justos y armonizar relaciones', 'Embellecer tu entorno o disfrutar del arte', 'Escuchar activamente antes de tomar postura'],
       avoid: ['Postergar decisiones por temor a desagradar', 'Ceder tus límites para sostener una paz aparente', 'Depender de la opinión ajena para avanzar']
     },
     {
-      idx: 7, sym: '♏', name: 'Escorpio', el: 'Agua', mod: 'Fijo', ruler: 'Plutón', dignity: 'Caída', color: '#c292ff',
+      idx: 7, sym: '♏︎', name: 'Escorpio', el: 'Agua', mod: 'Fijo', ruler: 'Plutón', dignity: 'Caída', color: '#c292ff',
       essence: 'Intensidad transformadora, honestidad emocional y poder de regeneración interior.',
       do: ['Profundizar en autoconocimiento y sanación emocional', 'Cerrar ciclos o soltar lo que ya cumplió su etapa', 'Investigar con foco y determinación estratégica'],
       avoid: ['Alimentar sospechas, rencores o luchas de poder', 'Guardar silencios tensos en vez de hablar con verdad', 'Intentar controlar las emociones de otros']
     },
     {
-      idx: 8, sym: '♐', name: 'Sagitario', el: 'Fuego', mod: 'Mutable', ruler: 'Júpiter', dignity: '', color: '#a2b8ff',
+      idx: 8, sym: '♐︎', name: 'Sagitario', el: 'Fuego', mod: 'Mutable', ruler: 'Júpiter', dignity: '', color: '#a2b8ff',
       essence: 'Entusiasmo expansivo, confianza en el horizonte y búsqueda de sentido elevado.',
       do: ['Planificar viajes, estudios o metas de expansión', 'Abrirte a nuevas filosofías y perspectivas optimistas', 'Compartir tu entusiasmo e inspirar a otros'],
       avoid: ['Prometer más de lo que puedes sostener en el tiempo', 'Hablar sin tacto bajo el impulso de la franqueza', 'Evadir compromisos prácticos del día a día']
     },
     {
-      idx: 9, sym: '♑', name: 'Capricornio', el: 'Tierra', mod: 'Cardinal', ruler: 'Saturno', dignity: 'Detrimento', color: '#8dbaff',
+      idx: 9, sym: '♑︎', name: 'Capricornio', el: 'Tierra', mod: 'Cardinal', ruler: 'Saturno', dignity: 'Detrimento', color: '#8dbaff',
       essence: 'Serenidad madura, enfoque responsable y construcción paciente de metas duraderas.',
       do: ['Estructurar metas a mediano y largo plazo', 'Avanzar con disciplina en responsabilidades clave', 'Tomar decisiones realistas, sobrias y estratégicas'],
       avoid: ['Exigirte productividad continua sin descanso', 'Reprimir lo que sientes por mostrarte invulnerable', 'Adoptar una mirada rígida o pesimista']
     },
     {
-      idx: 10, sym: '♒', name: 'Acuario', el: 'Aire', mod: 'Fijo', ruler: 'Urano', dignity: '', color: '#6fe7ff',
+      idx: 10, sym: '♒︎', name: 'Acuario', el: 'Aire', mod: 'Fijo', ruler: 'Urano', dignity: '', color: '#6fe7ff',
       essence: 'Perspectiva libre, originalidad emocional y apertura hacia lo colectivo y visionario.',
       do: ['Innovar, aportar ideas originales y colaborar en red', 'Mirar desafíos con objetividad y mente libre', 'Actualizar herramientas, hábitos o proyectos'],
       avoid: ['Desconectarte afectivamente de quienes te rodean', 'Llevar la contraria solo por impulso de rebeldía', 'Descuidar lo cotidiano por quedarte solo en teoría']
     },
     {
-      idx: 11, sym: '♓', name: 'Piscis', el: 'Agua', mod: 'Mutable', ruler: 'Neptuno', dignity: '', color: '#b99cff',
+      idx: 11, sym: '♓︎', name: 'Piscis', el: 'Agua', mod: 'Mutable', ruler: 'Neptuno', dignity: '', color: '#b99cff',
       essence: 'Empatía compasiva, imaginación poética, descanso del alma e intuición sutil.',
       do: ['Meditar, descansar y cultivar música o creatividad', 'Practicar la empatía, el perdón y la escucha amable', 'Anotar sueños, corazonadas e inspiraciones'],
       avoid: ['Absorber el estrés o problemas ajenos como propios', 'Evadir asuntos concretos con distracciones', 'Firmar acuerdos o gastos sin revisar detalles']
@@ -975,7 +984,37 @@
   const DEG = Math.PI / 180;
   const RAD = 180 / Math.PI;
   const SYNODIC_MONTH = 29.530588861;
-  const CHILE_TZ = 'America/Santiago';
+
+  // Detección automática universal de ubicación / zona horaria del visitante
+  const geoState = {
+    timeZone: (() => {
+      try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (_) { return 'UTC'; }
+    })(),
+    cityLabel: '',
+    shortOffset: '',
+    lat: null,
+    lon: null,
+    gpsActive: false
+  };
+
+  function refreshZoneLabels(refMs = Date.now()) {
+    const tz = geoState.timeZone || 'UTC';
+    const rawCity = tz.includes('/') ? tz.split('/').pop().replace(/_/g, ' ') : tz;
+    let off = '';
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' }).formatToParts(new Date(refMs));
+      const tzPart = parts.find(p => p.type === 'timeZoneName');
+      off = tzPart ? tzPart.value.replace('GMT', 'UTC') : '';
+    } catch (_) {
+      const mins = -new Date(refMs).getTimezoneOffset();
+      const sgn = mins >= 0 ? '+' : '-';
+      const h = Math.floor(Math.abs(mins) / 60);
+      off = `UTC${sgn}${h}`;
+    }
+    geoState.cityLabel = rawCity;
+    geoState.shortOffset = off || 'Local';
+  }
+  refreshZoneLabels();
 
   function norm360(x) { const r = x % 360; return r < 0 ? r + 360 : r; }
   function julianDay(ms) { return ms / 86400000 + 2440587.5; }
@@ -1214,13 +1253,13 @@
     const d = Math.floor(deg), m = Math.floor((deg - d) * 60);
     return `${String(d).padStart(2,'0')}°${String(m).padStart(2,'0')}'`;
   }
-  function fmtChileDateTime(ms) {
+  function fmtLocalDateTime(ms) {
     try {
-      return new Intl.DateTimeFormat('es-CL', {
-        timeZone: CHILE_TZ, weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false
-      }).format(new Date(ms)) + ' CL';
+      return new Intl.DateTimeFormat('es', {
+        timeZone: geoState.timeZone, weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(new Date(ms)) + (geoState.shortOffset ? ` (${geoState.shortOffset})` : '');
     } catch (_) {
-      return new Date(ms).toLocaleString('es-ES', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      return new Date(ms).toLocaleString('es', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
     }
   }
   function fmtDuration(diffMs) {
@@ -1228,14 +1267,16 @@
     const d = Math.floor(totMin / 1440), h = Math.floor((totMin % 1440) / 60), m = totMin % 60;
     return `${d}d ${h}h ${String(m).padStart(2,'0')}m`;
   }
-  function fmtChileClock(ms) {
+  function fmtLocalClock(ms) {
     try {
-      return new Intl.DateTimeFormat('es-CL', {
-        timeZone: CHILE_TZ, weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
+      const s = new Intl.DateTimeFormat('es', {
+        timeZone: geoState.timeZone, weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
         hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-      }).format(new Date(ms)) + ' (Hora de Chile)';
+      }).format(new Date(ms));
+      const tag = geoState.cityLabel ? `${geoState.cityLabel} · ${geoState.shortOffset}` : geoState.shortOffset;
+      return `${s} (${tag})`;
     } catch (_) {
-      return new Date(ms).toLocaleString('es-ES');
+      return new Date(ms).toLocaleString('es');
     }
   }
   function fmtCountdown(diffMs) {
@@ -1899,7 +1940,11 @@
     viewMode: 'earth',
     showRing: true,
     showHorizon: true,
-    hemisphere: 'S',
+    hemisphere: (() => {
+      const tz = geoState.timeZone || '';
+      const southHints = ['Santiago','Buenos_Aires','Montevideo','Asuncion','Lima','La_Paz','Sao_Paulo','Auckland','Sydney','Melbourne','Johannesburg','Hobart','Cordoba','Mendoza','Antarctica'];
+      return southHints.some(k => tz.includes(k)) ? 'S' : 'N';
+    })(),
     hourlyRange: 24,
     spinAngle: 0,
     lastIngressCalcMs: 0,
@@ -1972,11 +2017,12 @@
     document.getElementById('mobileQuickSign').innerHTML =
       `${signLabel} <span class="deg">${fmtDM(astro.degInSign)}</span> · ${phase.icon} ${illumPct}`;
 
-    // Prominent Dynamic Sign Banner + Live Date & Time directly above the 3D Moon
+    // Prominent Dynamic Sign Banner (Astrological Symbol + Sign Name + Live Local Date & Time)
     const isToday = Math.abs(state.simMs - Date.now()) < 43200000;
     document.getElementById('msbPrefix').textContent = isToday ? 'La Luna hoy está en' : 'La Luna está en';
-    document.getElementById('msbSign').textContent = signLabel;
-    document.getElementById('msbLiveTime').textContent = fmtChileClock(state.simMs);
+    document.getElementById('msbGlyph').textContent = astro.sign.sym;
+    document.getElementById('msbSign').textContent = astro.sign.name;
+    document.getElementById('msbLiveTime').textContent = fmtLocalClock(state.simMs);
     if (state.lastSignBannerIdx !== -1 && state.lastSignBannerIdx !== astro.signIdx) {
       const bEl = document.getElementById('moonSignBanner');
       bEl.classList.add('pulse');
@@ -2000,16 +2046,18 @@
     document.getElementById('curSignPct').textContent = `${pctSign.toFixed(1)}% · ${astro.degInSign.toFixed(2)}° / 30°`;
     document.getElementById('curSignBar').style.width = pctSign.toFixed(1) + '%';
 
-    // Clima Emocional (Entrada / Salida Hora Chile + Acciones a Realizar / Evitar)
+    // Clima Emocional (Entrada / Salida Hora Local Detectada + Acciones a Seguir / Evitar)
     document.getElementById('climateTitle').textContent = `✨ Clima Emocional · ${signLabel}`;
     document.getElementById('climateDesc').textContent = astro.sign.essence;
     document.getElementById('entrySignLabel').textContent = signLabel;
-    document.getElementById('entryDateChile').textContent = fmtChileDateTime(state.cachedPrevIngress.ms);
+    document.getElementById('entryDateChile').textContent = fmtLocalDateTime(state.cachedPrevIngress.ms);
     document.getElementById('entryFromLabel').textContent = `Salida de ${prevLabel}`;
     document.getElementById('exitSignLabel').textContent = nextLabel;
-    document.getElementById('exitDateChile').textContent = fmtChileDateTime(state.cachedNextIngress.ms);
+    document.getElementById('exitDateChile').textContent = fmtLocalDateTime(state.cachedNextIngress.ms);
     document.getElementById('exitCountdown').textContent = `Finaliza ${fmtCountdown(state.cachedNextIngress.ms - state.simMs)}`;
     document.getElementById('rulingDuration').textContent = fmtDuration(state.cachedNextIngress.ms - state.cachedPrevIngress.ms);
+    document.getElementById('rulingZoneLabel').textContent = `📅 Duración en signo (${geoState.cityLabel} · ${geoState.shortOffset})`;
+    document.getElementById('hourlyZoneLabel').textContent = `Tránsito horario (${geoState.shortOffset})`;
     document.getElementById('doList').innerHTML = astro.sign.do.map(x => `<li>${x}</li>`).join('');
     document.getElementById('avoidList').innerHTML = astro.sign.avoid.map(x => `<li>${x}</li>`).join('');
 
@@ -2020,10 +2068,10 @@
     document.getElementById('phaseAge').textContent = `Edad lunar: ${astro.lunarAge.toFixed(2)} d / 29.53 d`;
     document.getElementById('sunPosMini').textContent = `Sol: ☉ ${astro.sunSign.sym} ${astro.sunSign.name} ${fmtDM(astro.sunDegInSign)}`;
     document.getElementById('curLunationSign').textContent = `${state.cachedLunation.sign.sym} ${state.cachedLunation.sign.name} ${fmtDM(state.cachedLunation.degInSign)}`;
-    document.getElementById('curLunationDate').textContent = fmtChileDateTime(state.cachedLunation.ms);
+    document.getElementById('curLunationDate').textContent = fmtLocalDateTime(state.cachedLunation.ms);
     document.getElementById('nextSyzygyLabel').textContent = state.cachedNextSyzygy.type;
     document.getElementById('nextSyzygySign').textContent = `${state.cachedNextSyzygy.sign.sym} ${state.cachedNextSyzygy.sign.name} ${fmtDM(state.cachedNextSyzygy.degInSign)}`;
-    document.getElementById('nextSyzygyDate').textContent = fmtChileDateTime(state.cachedNextSyzygy.ms);
+    document.getElementById('nextSyzygyDate').textContent = fmtLocalDateTime(state.cachedNextSyzygy.ms);
 
     // Telemetry
     document.getElementById('mLon').textContent = astro.moonLon.toFixed(4) + '°';
@@ -2041,8 +2089,8 @@
     document.getElementById('mSunFull').textContent = `☉ ${astro.sunSign.sym} ${astro.sunSign.name} ${fmtDMS(astro.sunDegInSign)} (λ ${astro.sunLon.toFixed(2)}°)`;
     document.getElementById('mSunSub').textContent = `Sub-solar: ${astro.sunSelLon.toFixed(1)}°, ${astro.sunSelLat.toFixed(1)}° · Eje P: ${astro.P_axis.toFixed(1)}°`;
 
-    // Bottom Clock (Chile time + UTC)
-    document.getElementById('clockLocal').textContent = fmtChileClock(state.simMs);
+    // Bottom Clock (Detected Local Time + UTC)
+    document.getElementById('clockLocal').textContent = fmtLocalClock(state.simMs);
     document.getElementById('clockUtc').textContent = 'UTC ' + new Date(state.simMs).toISOString().replace('T', ' ').slice(0, 19);
     if (document.activeElement !== document.getElementById('dtPicker')) {
       document.getElementById('dtPicker').value = toLocalInputValue(state.simMs);
@@ -2072,11 +2120,11 @@
       const d = new Date(tMs);
       let hh, dd;
       try {
-        hh = new Intl.DateTimeFormat('es-CL', { timeZone: CHILE_TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
-        dd = new Intl.DateTimeFormat('es-CL', { timeZone: CHILE_TZ, day: '2-digit', month: 'short' }).format(d);
+        hh = new Intl.DateTimeFormat('es', { timeZone: geoState.timeZone, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+        dd = new Intl.DateTimeFormat('es', { timeZone: geoState.timeZone, day: '2-digit', month: 'short' }).format(d);
       } catch (_) {
-        hh = d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-        dd = d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+        hh = d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
+        dd = d.toLocaleDateString('es', { day: '2-digit', month: 'short' });
       }
       const rowCls = i === 0 ? 'hour-row now-row' : (isIngress ? 'hour-row ingress-row' : 'hour-row');
       const badge = isIngress ? `<div class="hr-ingress-badge">★ INGRESO A ${st.sign.sym} ${st.sign.name.toUpperCase()}</div>` : '';
@@ -2144,6 +2192,7 @@
           </select>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <button class="btn active" id="mBtnDetect">📍 Detección (${geoState.cityLabel})</button>
           <button class="btn ${state.viewMode==='earth'?'active':''}" data-mmode="earth">🌍 Vista Tierra</button>
           <button class="btn ${state.viewMode==='spin'?'active':''}" data-mmode="spin">🔄 Rotar 360°</button>
           <button class="btn ${state.viewMode==='orbit'?'active':''}" data-mmode="orbit">🪐 Órbita</button>
@@ -2178,6 +2227,9 @@
       sheet.querySelector('#mSpeedSel')?.addEventListener('change', e => {
         state.speedSecPerSec = Number(e.target.value); document.getElementById('speedSel').value = e.target.value;
       });
+      sheet.querySelector('#mBtnDetect')?.addEventListener('click', () => {
+        detectUserLocation();
+      });
       sheet.querySelectorAll('[data-mmode]').forEach(b => b.addEventListener('click', () => {
         setViewMode(b.getAttribute('data-mmode')); renderMobileSheet('controls');
       }));
@@ -2206,10 +2258,53 @@
     document.getElementById('btnHemi').textContent = state.hemisphere === 'S' ? '🧭 Sur' : '🧭 Norte';
   }
 
+  function updateDetectButtonUI(customLabel = null) {
+    const btn = document.getElementById('btnDetect');
+    if (customLabel) { btn.textContent = customLabel; return; }
+    btn.textContent = `📍 Detección · ${geoState.cityLabel}`;
+    btn.title = `Ubicación detectada: ${geoState.timeZone} (${geoState.shortOffset}) · Hemisferio ${state.hemisphere === 'S' ? 'Sur' : 'Norte'}. Haz clic para volver a detectar tu ubicación geográfica.`;
+  }
+
+  function detectUserLocation() {
+    try {
+      const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (detectedTz) geoState.timeZone = detectedTz;
+    } catch (_) {}
+    refreshZoneLabels(state.simMs);
+    updateDetectButtonUI('📍 Detectando…');
+
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          geoState.lat = pos.coords.latitude;
+          geoState.lon = pos.coords.longitude;
+          geoState.gpsActive = true;
+          state.hemisphere = geoState.lat < 0 ? 'S' : 'N';
+          document.getElementById('btnHemi').textContent = state.hemisphere === 'S' ? '🧭 Sur' : '🧭 Norte';
+          refreshZoneLabels(state.simMs);
+          const latStr = `${Math.abs(geoState.lat).toFixed(1)}°${geoState.lat < 0 ? 'S' : 'N'}`;
+          updateDetectButtonUI(`📍 ${geoState.cityLabel} (${latStr})`);
+          syncUI(true);
+        },
+        () => {
+          refreshZoneLabels(state.simMs);
+          updateDetectButtonUI();
+          syncUI(true);
+        },
+        { enableHighAccuracy: false, timeout: 7000, maximumAge: 300000 }
+      );
+    } else {
+      updateDetectButtonUI();
+      syncUI(true);
+    }
+  }
+
   // =========================================================================
   // 6. WIRE UI CONTROLS
   // =========================================================================
   document.getElementById('btnHemi').textContent = state.hemisphere === 'S' ? '🧭 Sur' : '🧭 Norte';
+  updateDetectButtonUI();
+  document.getElementById('btnDetect').addEventListener('click', detectUserLocation);
   document.getElementById('btnAudio').addEventListener('click', () => {
     const on = lunarAudio.toggle();
     const btn = document.getElementById('btnAudio');
