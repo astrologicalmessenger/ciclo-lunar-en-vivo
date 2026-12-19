@@ -268,6 +268,11 @@
     color: #ffffff;
     box-shadow: 0 0 10px rgba(111, 231, 255, 0.2);
   }
+  .lang-tab .l-short { display: none; }
+  @media (max-width: 1080px) {
+    .lang-tab .l-full { display: none; }
+    .lang-tab .l-short { display: inline; }
+  }
 
   /* Visitor Counter Pill & Stats Panel */
   .visits-pill {
@@ -659,28 +664,37 @@
 
   /* Mobile Nav */
   .mobile-nav {
-    display: none; position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 25;
+    display: none; position: fixed; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 25;
     border-radius: 14px; flex-direction: column; overflow: hidden;
   }
   .mobile-quick-strip {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 7px 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
   .mobile-quick-sign {
-    font-size: 13px; font-weight: 700; color: #fff;
-    display: flex; align-items: center; gap: 6px; min-width: 0;
+    font-size: 12px; font-weight: 700; color: #fff;
+    display: flex; align-items: center; gap: 5px; flex: 1 1 auto; min-width: 0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .mobile-quick-sign span.deg { font-family: var(--mono); color: var(--cyan); font-size: 12px; }
-  .mobile-tab-bar { display: grid; grid-template-columns: repeat(5, 1fr); background: rgba(4, 8, 18, 0.85); }
+  .mobile-quick-sign span.deg { font-family: var(--mono); color: var(--cyan); font-size: 11px; }
+  .mobile-tab-bar { display: grid; grid-template-columns: repeat(5, 1fr); background: rgba(4, 8, 18, 0.88); }
   .mobile-tab-btn {
     appearance: none; border: none; background: transparent;
-    color: var(--muted); font-family: var(--font); font-size: 11px; font-weight: 600;
-    padding: 9px 4px; cursor: pointer; border-top: 2px solid transparent;
+    color: var(--muted); font-family: var(--font); font-size: 9.5px; font-weight: 600;
+    padding: 6px 2px; cursor: pointer; border-top: 2px solid transparent;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    line-height: 1.1; min-width: 0; white-space: nowrap;
   }
-  .mobile-tab-btn.active { color: var(--cyan); border-top-color: var(--cyan); background: rgba(111, 231, 255, 0.08); }
+  .mobile-tab-btn .mt-ic { font-size: 14px; line-height: 1; }
+  .mobile-tab-btn.active { color: var(--cyan); border-top-color: var(--cyan); background: rgba(111, 231, 255, 0.09); }
   .mobile-sheet-body { max-height: 0; overflow-y: auto; transition: max-height 0.28s ease; background: var(--panel-strong); }
-  .mobile-sheet-body.open { max-height: 50vh; padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .mobile-sheet-body.open { max-height: 44vh; padding: 11px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .mobile-sheet-body .transit-io-grid,
+  .mobile-sheet-body .telemetry-grid,
+  .mobile-sheet-body .lunation-grid { gap: 5px; }
+  .mobile-sheet-body .io-box,
+  .mobile-sheet-body .metric,
+  .mobile-sheet-body .lun-item { min-width: 0; overflow-wrap: anywhere; }
   .mobile-footer-credits {
     margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 11px; color: var(--muted); line-height: 1.5;
@@ -759,28 +773,65 @@
     .side-panel, .side-panel.right { width: 284px; }
     .brand-sub { display: none; }
   }
+  @media (max-width: 980px) and (min-width: 841px) {
+    .visits-pill { display: none; }
+    .btn { padding: 3px 6px; font-size: 10.5px; }
+  }
   @media (max-width: 840px) {
-    header.topbar { top: 8px; left: 8px; right: 8px; padding: 6px 9px; border-radius: 13px; gap: 6px; }
-    .brand-logo { width: 28px; height: 28px; }
-    .brand-title { font-size: 13px; }
+    header.topbar {
+      top: 8px; left: 8px; right: 8px;
+      padding: 6px 8px; border-radius: 13px;
+      gap: 6px; flex-wrap: nowrap; overflow: hidden;
+    }
+    .brand { gap: 6px; min-width: 0; overflow: hidden; }
+    .brand-logo { width: 26px; height: 26px; }
+    .brand-title-row { gap: 5px; min-width: 0; overflow: hidden; }
+    .brand-title { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { display: none; }
-    .top-actions { gap: 4px; }
+    .live-pill { padding: 2px 6px; font-size: 9px; gap: 4px; }
+    .top-actions { gap: 4px; flex-wrap: nowrap; flex-shrink: 0; }
     .top-actions > .btn,
     .top-actions > .lang-tabs,
-    .top-actions > .audio-group { height: 26px; }
+    .top-actions > .audio-group { height: 27px; }
     .top-actions .desktop-only { display: none !important; }
+    .audio-group { padding: 0; }
+    .audio-group .btn { padding: 0 7px; }
+    .btn-label-desktop { display: none; }
+    #btnHud { padding: 0 7px; }
     .side-panel, .bottom-dock, footer.site-footer { display: none !important; }
     .mobile-nav { display: flex; }
     .lang-tab { padding: 2px 6px; font-size: 10px; }
     .visits-pill { display: none; }
-    .moon-sign-banner { top: 56px; padding: 5px 13px; border-radius: 13px; }
+    .moon-sign-banner {
+      top: 56px;
+      padding: 5px 12px;
+      border-radius: 12px;
+      max-width: calc(100vw - 16px);
+      overflow: hidden;
+    }
+    .msb-main { gap: 5px; }
     .msb-prefix { font-size: 11px; }
-    .msb-sign { font-size: 15px; }
-    .msb-live-time { font-size: 9.5px; }
-    .canvas-hint { top: 108px; font-size: 9.5px; }
-    .zoom-controls { bottom: 96px; padding: 3px 5px; }
+    .msb-glyph { font-size: 16px; }
+    .msb-sign { font-size: 14.5px; }
+    .msb-live-time { font-size: 9.5px; max-width: calc(100vw - 44px); overflow: hidden; text-overflow: ellipsis; }
+    .canvas-hint { display: none; }
+    .zoom-controls {
+      bottom: calc(112px + env(safe-area-inset-bottom));
+      padding: 3px 5px;
+    }
     .zoom-btn { width: 28px; height: 26px; font-size: 15px; }
     .zoom-readout { font-size: 10.5px; min-width: 44px; }
+  }
+  @media (max-width: 400px) {
+    .brand-title { font-size: 11.5px; }
+    #liveBadgeText { display: none; }
+    .live-pill { padding: 4px; }
+    .lang-tab { padding: 2px 5px; font-size: 9.5px; }
+  }
+  @media (max-height: 500px) and (max-width: 900px) {
+    .moon-sign-banner { top: 50px; padding: 3px 10px; }
+    .msb-live-time { display: none; }
+    .zoom-controls { bottom: 92px; }
   }
 </style>
 </head>
@@ -824,12 +875,12 @@
 
     <div class="top-actions">
       <div class="lang-tabs" role="tablist" aria-label="Idioma / Language">
-        <button class="lang-tab active" id="langEs" data-lang="es" role="tab" aria-selected="true">Español</button>
-        <button class="lang-tab" id="langEn" data-lang="en" role="tab" aria-selected="false">English</button>
+        <button class="lang-tab active" id="langEs" data-lang="es" role="tab" aria-selected="true"><span class="l-full">Español</span><span class="l-short">ES</span></button>
+        <button class="lang-tab" id="langEn" data-lang="en" role="tab" aria-selected="false"><span class="l-full">English</span><span class="l-short">EN</span></button>
       </div>
       <button id="btnVisitsPill" class="visits-pill" title="Ver contador de visitas, ciudades y países">👁 <span id="headerVisitsCount">--</span></button>
       <div class="audio-group" title="Ruido blanco relajante muy suave">
-        <button id="btnAudio" class="btn" aria-label="Reproducir o pausar ruido blanco relajante">▶ Ruido Blanco</button>
+        <button id="btnAudio" class="btn" aria-label="Reproducir o pausar ruido blanco relajante"><span id="audioIcon">🔊</span><span class="btn-label-desktop" id="audioLabel">Ruido Blanco</span></button>
         <input id="audioVol" type="range" min="0" max="1" step="0.02" value="0.32" aria-label="Volumen del ruido blanco relajante" />
       </div>
       <button id="btnDetect" class="btn active desktop-only" title="Detectar tu ubicación geográfica, zona horaria y hemisferio">📍 Detección</button>
@@ -837,7 +888,7 @@
       <button id="btnRing" class="btn active desktop-only" title="Mostrar u ocultar el anillo zodiacal 3D">♈ Anillo</button>
       <button id="btnHorizon" class="btn active desktop-only" title="Mostrar u ocultar la atmósfera y horizonte terrestre">🌄 Horizonte</button>
       <button id="btnHemi" class="btn desktop-only" title="Cambiar orientación visual del cielo (Hemisferio Sur o Norte)">🧭 Sur</button>
-      <button id="btnHud" class="btn" title="Ocultar o mostrar paneles (Tecla H)">👁 HUD</button>
+      <button id="btnHud" class="btn" title="Ocultar o mostrar paneles (Tecla H)"><span>👁</span><span class="btn-label-desktop" id="hudLabel">HUD</span></button>
     </div>
   </header>
 
@@ -1144,18 +1195,18 @@
   <nav class="mobile-nav glass" id="mobileNav">
     <div class="mobile-sheet-body" id="mobileSheet"></div>
     <div class="mobile-quick-strip">
-      <div class="mobile-quick-sign" id="mobileQuickSign">♈ Aries <span class="deg">00°00'</span></div>
-      <div style="display:flex;gap:5px;">
-        <button class="btn gold" id="mBtnNow" style="padding:4px 8px;font-size:11px;">● Ahora</button>
-        <button class="btn" id="mBtnPlay" style="padding:4px 8px;font-size:11px;">▶ Avanzar</button>
+      <div class="mobile-quick-sign" id="mobileQuickSign">♈︎ Aries <span class="deg">00°00'</span></div>
+      <div style="display:flex;gap:4px;flex-shrink:0;">
+        <button class="btn gold" id="mBtnNow" style="padding:4px 7px;font-size:10.5px;">● Ahora</button>
+        <button class="btn" id="mBtnPlay" style="padding:4px 7px;font-size:10.5px;">▶ Avanzar</button>
       </div>
     </div>
     <div class="mobile-tab-bar">
-      <button class="mobile-tab-btn" id="mtabSign" data-mtab="sign">🌙 Clima</button>
-      <button class="mobile-tab-btn" id="mtabAstro" data-mtab="astro">🔭 Datos</button>
-      <button class="mobile-tab-btn" id="mtabHourly" data-mtab="hourly">🕒 Horas</button>
-      <button class="mobile-tab-btn" id="mtabVisits" data-mtab="visits">🌍 Visitas</button>
-      <button class="mobile-tab-btn" id="mtabControls" data-mtab="controls">⚙️ Vista</button>
+      <button class="mobile-tab-btn" id="mtabSign" data-mtab="sign"><span class="mt-ic">🌙</span><span class="mt-tx">Clima</span></button>
+      <button class="mobile-tab-btn" id="mtabAstro" data-mtab="astro"><span class="mt-ic">🔭</span><span class="mt-tx">Datos</span></button>
+      <button class="mobile-tab-btn" id="mtabHourly" data-mtab="hourly"><span class="mt-ic">🕒</span><span class="mt-tx">Horas</span></button>
+      <button class="mobile-tab-btn" id="mtabVisits" data-mtab="visits"><span class="mt-ic">🌍</span><span class="mt-tx">Visitas</span></button>
+      <button class="mobile-tab-btn" id="mtabControls" data-mtab="controls"><span class="mt-ic">⚙️</span><span class="mt-tx">Vista</span></button>
     </div>
   </nav>
 
@@ -1173,7 +1224,7 @@
       brandTagline: 'Astrología humana y arquetípica',
       live: 'EN VIVO', sim: 'SIMULACIÓN',
       canvasHint: 'Desliza para explorar · Usa + / − para acercar · Vista desde la Tierra',
-      audioPlay: '▶ Ruido Blanco', audioPause: '⏸ Pausar',
+      audioPlay: 'Ruido Blanco', audioPause: 'Pausar',
       detect: '📍 Detección', detecting: '📍 Detectando…',
       modeSpin: '🔄 Rotar 360°', modeEarth: '🌍 Vista Tierra', modeOrbit: '🪐 Órbita',
       ring: '♈ Anillo', horizon: '🌄 Horizonte', hemiS: '🧭 Sur', hemiN: '🧭 Norte',
@@ -1216,7 +1267,7 @@
       playMobile: '▶ Avanzar', pauseMobile: '⏸ Pausa',
       spd1m: '1 min/s', spd1h: '1 hora/s', spd6h: '6 horas/s', spd24h: '24 horas/s',
       minus7d: '-7 días', plus7d: '+7 días',
-      mtabSign: '🌙 Clima', mtabAstro: '🔭 Datos', mtabHourly: '🕒 Horas', mtabVisits: '🌍 Visitas', mtabControls: '⚙️ Vista',
+      mtabSign: 'Clima', mtabAstro: 'Datos', mtabHourly: 'Horas', mtabVisits: 'Visitas', mtabControls: 'Vista',
       ctrlHeader: 'Controles de Tiempo y Vista 3D',
       footerCredit: '<strong>Ciclo Lunar en Vivo</strong> · Creado el 17 de diciembre de 2026 por <a href="https://astrologicalmessenger.com" target="_blank" rel="noopener noreferrer">https://astrologicalmessenger.com</a> · <strong>© 2026 Derechos reservados</strong>',
       footerMobile: '<strong style="color:#eef4ff;">Ciclo Lunar en Vivo</strong> · © 2026 Derechos reservados · 17 dic 2026 · <a href="https://astrologicalmessenger.com" target="_blank" rel="noopener noreferrer" style="color:#9edcff;font-weight:600;">https://astrologicalmessenger.com</a>',
@@ -1239,7 +1290,7 @@
       brandTagline: 'Human & Archetypal Astrology',
       live: 'LIVE', sim: 'SIMULATION',
       canvasHint: 'Drag to explore · Use + / − to zoom · Earth-view 3D Moon',
-      audioPlay: '▶ White Noise', audioPause: '⏸ Pause',
+      audioPlay: 'White Noise', audioPause: 'Pause',
       detect: '📍 Detect', detecting: '📍 Detecting…',
       modeSpin: '🔄 Spin 360°', modeEarth: '🌍 Earth View', modeOrbit: '🪐 Orbit',
       ring: '♈ Ring', horizon: '🌄 Horizon', hemiS: '🧭 South', hemiN: '🧭 North',
@@ -1282,7 +1333,7 @@
       playMobile: '▶ Advance', pauseMobile: '⏸ Pause',
       spd1m: '1 min/s', spd1h: '1 hr/s', spd6h: '6 hr/s', spd24h: '24 hr/s',
       minus7d: '-7 days', plus7d: '+7 days',
-      mtabSign: '🌙 Climate', mtabAstro: '🔭 Data', mtabHourly: '🕒 Hourly', mtabVisits: '🌍 Visits', mtabControls: '⚙️ View',
+      mtabSign: 'Climate', mtabAstro: 'Data', mtabHourly: 'Hourly', mtabVisits: 'Visits', mtabControls: 'View',
       ctrlHeader: 'Time & 3D View Controls',
       footerCredit: '<strong>Live Lunar Cycle</strong> · Created Dec 17, 2026 by <a href="https://astrologicalmessenger.com" target="_blank" rel="noopener noreferrer">https://astrologicalmessenger.com</a> · <strong>© 2026 All Rights Reserved</strong>',
       footerMobile: '<strong style="color:#eef4ff;">Live Lunar Cycle</strong> · © 2026 All Rights Reserved · Dec 17, 2026 · <a href="https://astrologicalmessenger.com" target="_blank" rel="noopener noreferrer" style="color:#9edcff;font-weight:600;">https://astrologicalmessenger.com</a>',
@@ -2500,12 +2551,13 @@
     document.getElementById('brandTitle').textContent = T('brandTitle');
     document.getElementById('brandTagline').textContent = T('brandTagline');
     document.getElementById('canvasHint').textContent = T('canvasHint');
-    document.getElementById('btnAudio').textContent = lunarAudio.playing ? T('audioPause') : T('audioPlay');
+    document.getElementById('audioIcon').textContent = lunarAudio.playing ? '⏸' : '🔊';
+    document.getElementById('audioLabel').textContent = lunarAudio.playing ? T('audioPause') : T('audioPlay');
     document.getElementById('btnMode').textContent = state.viewMode === 'earth' ? T('modeEarth') : (state.viewMode === 'spin' ? T('modeSpin') : T('modeOrbit'));
     document.getElementById('btnRing').textContent = T('ring');
     document.getElementById('btnHorizon').textContent = T('horizon');
     document.getElementById('btnHemi').textContent = state.hemisphere === 'S' ? T('hemiS') : T('hemiN');
-    document.getElementById('btnHud').textContent = T('hud');
+    document.getElementById('hudLabel').textContent = 'HUD';
     document.getElementById('btnZoomIn').title = T('zoomInTitle');
     document.getElementById('btnZoomOut').title = T('zoomOutTitle');
     document.getElementById('btnZoomReset').title = T('zoomResetTitle');
@@ -2558,11 +2610,11 @@
     document.getElementById('footerCreditText').innerHTML = T('footerCredit');
     document.getElementById('footerSourcesLbl').textContent = T('sourcesLbl');
 
-    document.getElementById('mtabSign').textContent = T('mtabSign');
-    document.getElementById('mtabAstro').textContent = T('mtabAstro');
-    document.getElementById('mtabHourly').textContent = T('mtabHourly');
-    document.getElementById('mtabVisits').textContent = T('mtabVisits');
-    document.getElementById('mtabControls').textContent = T('mtabControls');
+    document.querySelector('#mtabSign .mt-tx').textContent = T('mtabSign');
+    document.querySelector('#mtabAstro .mt-tx').textContent = T('mtabAstro');
+    document.querySelector('#mtabHourly .mt-tx').textContent = T('mtabHourly');
+    document.querySelector('#mtabVisits .mt-tx').textContent = T('mtabVisits');
+    document.querySelector('#mtabControls .mt-tx').textContent = T('mtabControls');
 
     updateLiveBadge();
     updatePlayButtons();
@@ -2693,7 +2745,9 @@
       buildHourlyList();
       state.lastHourlyUpdateMs = state.simMs;
     }
-    if (state.activeMobileTab) renderMobileSheet(state.activeMobileTab);
+    if (state.activeMobileTab && state.activeMobileTab !== 'controls') {
+      renderMobileSheet(state.activeMobileTab, true);
+    }
   }
 
   function buildHourlyList() {
@@ -2739,8 +2793,9 @@
     });
   }
 
-  function renderMobileSheet(tab) {
+  function renderMobileSheet(tab, preserveScroll = false) {
     const sheet = document.getElementById('mobileSheet');
+    const prevScroll = preserveScroll ? sheet.scrollTop : 0;
     document.body.classList.toggle('mobile-sheet-open', !!tab);
     if (!tab) { sheet.classList.remove('open'); sheet.innerHTML = ''; return; }
     sheet.classList.add('open');
@@ -2847,6 +2902,7 @@
         toggleHemisphere(); renderMobileSheet('controls');
       });
     }
+    if (preserveScroll) sheet.scrollTop = prevScroll;
   }
 
   function setZodiacSystem(sys) {
@@ -3175,7 +3231,8 @@
   document.getElementById('btnAudio').addEventListener('click', () => {
     const on = lunarAudio.toggle();
     const btn = document.getElementById('btnAudio');
-    btn.textContent = on ? T('audioPause') : T('audioPlay');
+    document.getElementById('audioIcon').textContent = on ? '⏸' : '🔊';
+    document.getElementById('audioLabel').textContent = on ? T('audioPause') : T('audioPlay');
     btn.classList.toggle('active', on);
   });
   document.getElementById('audioVol').addEventListener('input', e => lunarAudio.setVolume(Number(e.target.value)));
@@ -3309,11 +3366,12 @@
       const label = `${it.s.sym} ${sName(it.s)}`;
 
       ctx2d.globalAlpha = alpha;
+      const isMob = viewW <= 840;
       ctx2d.font = isAct
-        ? '800 17px "Segoe UI", system-ui, sans-serif'
-        : (isNxt ? '600 12.5px "Segoe UI", system-ui, sans-serif' : '500 11px "Segoe UI", system-ui, sans-serif');
+        ? `800 ${isMob ? 14 : 17}px "Segoe UI", system-ui, sans-serif`
+        : (isNxt ? `600 ${isMob ? 11 : 12.5}px "Segoe UI", system-ui, sans-serif` : `500 ${isMob ? 9.5 : 11}px "Segoe UI", system-ui, sans-serif`);
       const tw = ctx2d.measureText(label).width;
-      const pw = tw + (isAct ? 24 : 16), ph = isAct ? 34 : 22;
+      const pw = tw + (isAct ? (isMob ? 18 : 24) : (isMob ? 12 : 16)), ph = isAct ? (isMob ? 28 : 34) : (isMob ? 19 : 22);
       const x = it.sx - pw * 0.5, y = it.sy - ph * 0.5, r = ph * 0.5;
 
       if (isAct) {
